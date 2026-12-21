@@ -1,0 +1,693 @@
+/* =====================================================
+   OILMAP — INDONESIA OIL REFINERY TEMPORAL WEBGIS
+   Tema: Dark Industrial Oil & Gas
+
+   Daftar isi:
+   1. Variabel     5. Peta Interaktif
+   2. Dasar        6. Database
+   3. Navbar       7. Teknologi & Footer
+   4. Beranda      8. Responsif
+===================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+
+
+/* ================= 1. VARIABEL ================= */
+
+:root {
+    --bg-main: #0c1218;
+    --bg-secondary: #111b24;
+    --bg-card: #1b2935;
+    --bg-panel: #17232e;
+    --bg-hover: #243542;
+
+    --oil-gold: #d6a04b;
+    --oil-gold-light: #e8bd79;
+    --accent: #5b9a9b;
+    --danger: #d0776b;
+
+    --text-primary: #edf1f3;
+    --text-secondary: #a9b5be;
+    --text-muted: #8493a0;
+
+    --border: rgba(255, 255, 255, 0.09);
+    --radius: 8px;
+
+    --nav-h: 72px;                              /* tinggi navbar */
+    --screen: calc(100svh - var(--nav-h));      /* satu layar di bawah navbar */
+}
+
+
+/* ================= 2. DASAR ================= */
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--nav-h);
+}
+
+body {
+    margin: 0;
+    background: var(--bg-main);
+    color: var(--text-primary);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Manrope', sans-serif;
+    color: var(--text-primary);
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+p {
+    margin-bottom: 0;
+    color: var(--text-secondary);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+:focus-visible {
+    outline: 2px solid var(--oil-gold);
+    outline-offset: 2px;
+}
+
+.section-label {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--oil-gold);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.section-title {
+    margin-bottom: 8px;
+    font-size: clamp(24px, 2.6vw, 32px);
+}
+
+.section-description {
+    max-width: 680px;
+}
+
+
+/* ================= 3. NAVBAR ================= */
+
+#mainNavbar {
+    min-height: var(--nav-h);
+    padding: 10px 0;
+    background: rgba(12, 18, 24, 0.97);
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar-brand {
+    color: var(--text-primary) !important;
+    font-family: 'Manrope', sans-serif;
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.navbar-brand span,
+.footer-brand span,
+.hero-title span {
+    color: var(--oil-gold);
+}
+
+#mainNavbar .nav-link {
+    padding: 9px 13px;
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+#mainNavbar .nav-link:hover,
+#mainNavbar .nav-link.active {
+    color: var(--oil-gold);
+}
+
+.navbar-toggler {
+    border-color: var(--border);
+}
+
+.navbar-toggler-icon {
+    filter: invert(1);
+}
+
+
+/* ================= 4. BERANDA ================= */
+
+/* Hero mengisi sisa ruang, statistik menempel di bawah */
+.home-section {
+    display: flex;
+    flex-direction: column;
+    min-height: var(--screen);
+}
+
+.hero {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    padding: clamp(24px, 6vh, 72px) 0;
+    background:
+        linear-gradient(90deg,
+            rgba(12, 18, 24, 0.97) 0%,
+            rgba(12, 18, 24, 0.85) 55%,
+            rgba(12, 18, 24, 0.5) 100%),
+        url('https://images.unsplash.com/photo-1516937941344-00b4e0337589?auto=format&fit=crop&w=2000&q=85')
+        center / cover no-repeat;
+}
+
+.hero-content {
+    max-width: 680px;
+}
+
+.hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: clamp(12px, 2.5vh, 22px);
+    padding-left: 12px;
+    border-left: 2px solid var(--oil-gold);
+    color: var(--oil-gold-light);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.hero-title {
+    margin-bottom: clamp(12px, 2vh, 20px);
+    font-size: clamp(34px, min(5.2vw, 8.5vh), 60px);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -1.5px;
+}
+
+.hero-description {
+    max-width: 560px;
+    margin-bottom: clamp(18px, 3.5vh, 30px);
+    font-size: 15px;
+}
+
+.btn-oil,
+.btn-outline-oil {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 11px 20px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.btn-oil {
+    background: var(--oil-gold);
+    border-color: var(--oil-gold);
+    color: #17202a;
+}
+
+.btn-oil:hover {
+    background: var(--oil-gold-light);
+    color: #111820;
+}
+
+.btn-outline-oil {
+    color: var(--text-primary);
+}
+
+.btn-outline-oil:hover {
+    border-color: var(--oil-gold);
+    color: var(--oil-gold);
+}
+
+.stats-section {
+    padding: 18px 0;
+    background: var(--bg-secondary);
+    border-top: 1px solid var(--border);
+}
+
+.stat-card {
+    height: 100%;
+    padding: 2px 16px;
+    border-left: 2px solid var(--border);
+}
+
+.stat-number {
+    color: var(--oil-gold);
+    font-family: 'Manrope', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.stat-label {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+
+/* ================= 5. PETA INTERAKTIF ================= */
+
+.map-section {
+    display: flex;
+    flex-direction: column;
+    height: var(--screen);
+    min-height: 540px;
+    padding: 14px 0;
+}
+
+.map-section > .container-fluid {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.map-heading {
+    margin-bottom: 10px;
+}
+
+.map-heading .section-label {
+    margin-bottom: 0;
+}
+
+.map-heading h2 {
+    margin-bottom: 0;
+    font-size: 21px;
+}
+
+.map-heading p {
+    font-size: 12px;
+}
+
+.map-dashboard {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 270px minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    min-height: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+/* Sidebar */
+.map-sidebar {
+    min-height: 0;
+    padding: 18px;
+    overflow-y: auto;
+    background: var(--bg-secondary);
+    border-right: 1px solid var(--border);
+}
+
+.sidebar-section {
+    margin-bottom: 18px;
+}
+
+.sidebar-label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--oil-gold);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.sidebar-subtitle {
+    color: var(--text-muted);
+    font-size: 11px;
+}
+
+.year-select {
+    width: 100%;
+    padding: 10px 12px;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    font: inherit;
+}
+
+.year-select:focus {
+    border-color: var(--oil-gold);
+}
+
+.active-layer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    font-size: 12px;
+}
+
+.status-indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+}
+
+/* Dipakai JavaScript (Tahap 3) bila layer gagal dimuat */
+.active-layer.is-error .status-indicator {
+    background: var(--danger);
+}
+
+.active-layer-year {
+    margin-left: auto;
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.map-legend,
+.map-info-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    font-size: 12px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-secondary);
+}
+
+.legend-symbol {
+    width: 12px;
+    height: 12px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: var(--oil-gold);
+}
+
+.map-info-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.map-info-item span:first-child {
+    color: var(--text-muted);
+}
+
+.map-info-item span:last-child {
+    text-align: right;
+    font-weight: 600;
+}
+
+/* Kanvas peta. isolation menjaga z-index Leaflet tidak menimpa navbar */
+.map-container {
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+    isolation: isolate;
+    background: var(--bg-panel);
+}
+
+#map {
+    position: absolute;
+    inset: 0;
+    background: var(--bg-panel);
+}
+
+/* Label kiri atas dan bawah, agar tidak menimpa kontrol di kanan atas.
+   z-index 450: di atas marker, di bawah popup (700). */
+.map-overlay-label,
+.map-year-badge {
+    position: absolute;
+    left: 12px;
+    z-index: 450;
+    padding: 7px 12px;
+    background: rgba(12, 18, 24, 0.9);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    font-size: 11px;
+    pointer-events: none;
+}
+
+.map-overlay-label {
+    top: 12px;
+}
+
+.map-year-badge {
+    bottom: 24px;
+    border-color: rgba(214, 160, 75, 0.45);
+    color: var(--oil-gold);
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* Kontrol Leaflet */
+.leaflet-container {
+    font-family: 'DM Sans', sans-serif;
+}
+
+.leaflet-bar a,
+.leaflet-control-layers {
+    background: var(--bg-panel);
+    color: var(--text-primary);
+    border-color: var(--border);
+}
+
+.leaflet-bar a:hover,
+.leaflet-bar a:focus {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+}
+
+.leaflet-container .leaflet-control-attribution {
+    background: rgba(12, 18, 24, 0.8);
+    color: #d0d8de;
+}
+
+.leaflet-container .leaflet-control-attribution a {
+    color: var(--oil-gold-light);
+}
+
+/* Popup */
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+    background: var(--bg-panel);
+    color: var(--text-primary);
+}
+
+.leaflet-popup-content-wrapper {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.leaflet-popup-content {
+    min-width: 200px;
+    margin: 14px 16px;
+    font-size: 12px;
+}
+
+.oilmap-popup h6 {
+    margin-bottom: 8px;
+    padding-right: 12px;
+    color: var(--oil-gold);
+    font-size: 14px;
+}
+
+.oilmap-popup hr {
+    margin: 0 0 8px;
+    border-color: var(--border);
+    opacity: 1;
+}
+
+.leaflet-popup-content .oilmap-popup p {
+    margin: 0 0 4px;
+}
+
+.oilmap-popup strong {
+    color: var(--text-primary);
+}
+
+
+/* ================= 6. DATABASE ================= */
+
+#database-section {
+    display: flex;
+    flex-direction: column;
+    height: var(--screen);
+    min-height: 540px;
+    padding: 28px 0;
+    background: var(--bg-main);
+    border-top: 1px solid var(--border);
+}
+
+#database-section > .container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+#database-section .form-control,
+#database-section .form-select {
+    background-color: var(--bg-card);
+    border-color: var(--border);
+    color: var(--text-primary);
+    font-size: 13px;
+}
+
+#database-section .form-control:disabled,
+#database-section .form-select:disabled {
+    opacity: 0.55;
+}
+
+/* Tabel bergulir di dalam kotaknya sendiri */
+.table-wrapper {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.oilmap-table {
+    width: 100%;
+    min-width: 760px;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+.oilmap-table th {
+    position: sticky;
+    top: 0;
+    padding: 12px 14px;
+    background: var(--bg-card);
+    color: var(--oil-gold);
+    text-align: left;
+    white-space: nowrap;
+}
+
+.oilmap-table td {
+    padding: 11px 14px;
+    border-top: 1px solid var(--border);
+    color: var(--text-secondary);
+}
+
+.oilmap-table tbody tr:hover td {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+}
+
+
+/* ================= 7. TEKNOLOGI & FOOTER ================= */
+
+.data-section {
+    display: flex;
+    align-items: center;
+    min-height: var(--screen);
+    padding: 40px 0;
+    background: var(--bg-secondary);
+    border-top: 1px solid var(--border);
+}
+
+.tech-card {
+    height: 100%;
+    padding: 22px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.tech-icon {
+    margin-bottom: 12px;
+    color: var(--oil-gold);
+    font-size: 22px;
+}
+
+.tech-card p {
+    font-size: 13px;
+}
+
+.footer {
+    padding: 24px 0;
+    background: #080d12;
+    border-top: 1px solid var(--border);
+}
+
+.footer-brand {
+    font-family: 'Manrope', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.footer p {
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+
+/* ================= 8. RESPONSIF ================= */
+
+/* Tablet */
+@media (max-width: 991.98px) {
+    .map-dashboard {
+        grid-template-columns: 230px minmax(0, 1fr);
+    }
+
+    .map-sidebar {
+        padding: 14px;
+    }
+}
+
+/* Ponsel: tinggi mengikuti isi, sidebar di atas peta */
+@media (max-width: 767.98px) {
+    .map-section,
+    #database-section {
+        height: auto;
+        min-height: var(--screen);
+    }
+
+    .map-dashboard {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto 65svh;
+    }
+
+    .map-sidebar {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 14px;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .map-sidebar > :nth-child(n + 3) {
+        grid-column: 1 / -1;
+    }
+
+    .table-wrapper {
+        flex: none;
+        max-height: 65svh;
+    }
+
+    .stat-number {
+        font-size: 22px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
