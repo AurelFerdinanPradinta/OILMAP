@@ -56,22 +56,16 @@ Periode data yang tersedia dalam database mencakup tahun **2020–2024**, sedang
 
 ## 4. Tangkapan Layar Komponen Produk
 
-Dokumentasi visual berikut memperlihatkan tampilan dan komponen utama aplikasi OILMAP.
-
 ### 4.1 Halaman Utama
-
 ![Halaman Utama OILMAP](screenshots/halaman-utama.png)
 
 ### 4.2 Peta Interaktif
-
 ![Peta Interaktif OILMAP](screenshots/peta-interaktif.png)
 
 ### 4.3 Informasi Atribut Kilang
-
 ![Informasi Atribut Kilang](screenshots/informasi-kilang.png)
 
 ### 4.4 Database Kilang
-
 ![Database Kilang](screenshots/database-kilang.png)
 
 ### 4.5 Filter dan Pencarian Data
